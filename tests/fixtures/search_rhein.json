@@ -2,17 +2,17 @@
   "mqtttopics": [
     "edis/pegelonline/+/+/+/+/593647aa-9fea-43ec-a7d6-6476a76ae868/+",
     "edis/pegelonline/+/+/+/+/a6ee8177-107b-47dd-bcfd-30960ccc6e9c/+",
-    "edis/pegelonline/+/+/+/+/8f7e5f92-1153-4f93-acba-ca48670c8ca9/+",
-    "edis/pegelonline/+/+/+/+/00000000-0000-0000-0000-000000000000/+"
+    "edis/pegelonline/+/+/+/+/8f7e5f92-1153-4f93-acba-ca48670c8ca9/+"
   ],
   "pegelonlinelinks": [
+    "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/593647aa-9fea-43ec-a7d6-6476a76ae868/Q/measurements.json",
     "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/593647aa-9fea-43ec-a7d6-6476a76ae868/W/measurements.json",
     "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/a6ee8177-107b-47dd-bcfd-30960ccc6e9c/Q/measurements.json",
     "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/a6ee8177-107b-47dd-bcfd-30960ccc6e9c/W/measurements.json",
+    "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/a6ee8177-107b-47dd-bcfd-30960ccc6e9c/WV/measurements.json",
     "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/8f7e5f92-1153-4f93-acba-ca48670c8ca9/Q/measurements.json",
     "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/8f7e5f92-1153-4f93-acba-ca48670c8ca9/W/measurements.json",
-    "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/00000000-0000-0000-0000-000000000000/Q/measurements.json",
-    "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/00000000-0000-0000-0000-000000000000/W/measurements.json"
+    "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/8f7e5f92-1153-4f93-acba-ca48670c8ca9/WV/measurements.json"
   ],
   "stations": [
     {
@@ -24,29 +24,79 @@
       "agency": "STANDORT KÖLN",
       "longitude": 7.108045,
       "latitude": 50.736398,
-      "voiceServiceNumber": "+49228 286527 566",
+      "voiceServiceNumber": "+49 228 286527 566",
       "water": {
         "shortname": "RHEIN",
         "longname": "RHEIN"
       },
-      "timeseries": {
-        "shortname": "W",
-        "longname": "WASSERSTAND ROHDATEN",
-        "unit": "cm",
-        "equidistance": 15,
-        "gaugeZero": {
-          "unit": "m. ü. NHN",
-          "value": 42.713,
-          "validFrom": "2019-11-01"
+      "timeseries": [
+        {
+          "shortname": "Q",
+          "longname": "ABFLUSS_ROHDATEN",
+          "unit": "m³/s",
+          "equidistance": 15,
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/2907/data.csv",
+          "mqtttopic": "edis/pegelonline/+/+/+/+/593647aa-9fea-43ec-a7d6-6476a76ae868/Q",
+          "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/593647aa-9fea-43ec-a7d6-6476a76ae868/Q/measurements.json"
         },
-        "mqtttopic": "edis/pegelonline/+/+/+/+/593647aa-9fea-43ec-a7d6-6476a76ae868/W",
-        "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/593647aa-9fea-43ec-a7d6-6476a76ae868/W/measurements.json"
-      },
+        {
+          "shortname": "W",
+          "longname": "WASSERSTAND ROHDATEN",
+          "unit": "cm",
+          "equidistance": 15,
+          "gaugeZero": {
+            "unit": "m. ü. NHN",
+            "value": 42.713,
+            "validFrom": "2019-11-01"
+          },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/2908/data.csv",
+          "mqtttopic": "edis/pegelonline/+/+/+/+/593647aa-9fea-43ec-a7d6-6476a76ae868/W",
+          "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/593647aa-9fea-43ec-a7d6-6476a76ae868/W/measurements.json"
+        }
+      ],
       "country": "Deutschland",
+      "country_alternatives": [
+        "Germany",
+        "Tyskland",
+        "Niemcy",
+        "Německo",
+        "Allemagne",
+        "Däitschland",
+        "Duitsland"
+      ],
       "land": "Nordrhein-Westfalen",
+      "land_alternatives": [
+        "North Rhine-Westphalia",
+        "Nadrenia Północna-Westfalia",
+        "Severní Porýní-Vestfálsko",
+        "Rhénanie-du-Nord-Westphalie",
+        "Noordrijn-Westfalen"
+      ],
       "kreis": "Bonn",
       "city": "Bonn",
+      "country_names": {
+        "en": "Germany",
+        "da": "Tyskland",
+        "pl": "Niemcy",
+        "cs": "Německo",
+        "fr": "Allemagne",
+        "lb": "Däitschland",
+        "nl": "Duitsland"
+      },
+      "land_names": {
+        "en": "North Rhine-Westphalia",
+        "pl": "Nadrenia Północna-Westfalia",
+        "cs": "Severní Porýní-Vestfálsko",
+        "fr": "Rhénanie-du-Nord-Westphalie",
+        "nl": "Noordrijn-Westfalen"
+      },
       "einzugsgebiet": "Rhein",
+      "water_alternatives": [
+        "Rhine"
+      ],
+      "water_names": {
+        "en": "Rhine"
+      },
       "mqtttopic": "edis/pegelonline/+/+/+/+/593647aa-9fea-43ec-a7d6-6476a76ae868/+"
     },
     {
@@ -58,7 +108,7 @@
       "agency": "STANDORT KÖLN",
       "longitude": 6.9633,
       "latitude": 50.936949,
-      "voiceServiceNumber": "+49228 286527 567",
+      "voiceServiceNumber": "+49 228 286527 567",
       "water": {
         "shortname": "RHEIN",
         "longname": "RHEIN"
@@ -69,10 +119,7 @@
           "longname": "ABFLUSS_ROHDATEN",
           "unit": "m³/s",
           "equidistance": 15,
-          "comment": {
-            "shortDescription": "Abflussermittlung unter W = 50cm aktuell nicht möglich",
-            "longDescription": "Abflussermittlung unter W = 50cm aktuell nicht möglich"
-          },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/2916/data.csv",
           "mqtttopic": "edis/pegelonline/+/+/+/+/a6ee8177-107b-47dd-bcfd-30960ccc6e9c/Q",
           "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/a6ee8177-107b-47dd-bcfd-30960ccc6e9c/Q/measurements.json"
         },
@@ -86,15 +133,94 @@
             "value": 35.038,
             "validFrom": "2019-11-01"
           },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/2917/data.csv",
           "mqtttopic": "edis/pegelonline/+/+/+/+/a6ee8177-107b-47dd-bcfd-30960ccc6e9c/W",
           "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/a6ee8177-107b-47dd-bcfd-30960ccc6e9c/W/measurements.json"
+        },
+        {
+          "shortname": "WV",
+          "longname": "WASSERSTANDVORHERSAGE",
+          "unit": "cm",
+          "equidistance": 120,
+          "comment": {
+            "shortDescription": "nwv-bfg",
+            "longDescription": "Vorhersagen und Abschätzungen vom: 17.11.2026 um 07:00 Uhr, Quelle: Bundesanstalt für Gewässerkunde. Weitere Informationen zur Unterscheidung von Vorhersage und Abschätzung finden Sie auf den Seiten der Bundesanstalt für Gewässerkunde"
+          },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/2928/data.csv",
+          "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/a6ee8177-107b-47dd-bcfd-30960ccc6e9c/WV/measurements.json"
         }
       ],
       "country": "Deutschland",
+      "country_alternatives": [
+        "Germany",
+        "Tyskland",
+        "Niemcy",
+        "Německo",
+        "Allemagne",
+        "Däitschland",
+        "Duitsland"
+      ],
       "land": "Nordrhein-Westfalen",
+      "land_alternatives": [
+        "North Rhine-Westphalia",
+        "Nadrenia Północna-Westfalia",
+        "Severní Porýní-Vestfálsko",
+        "Rhénanie-du-Nord-Westphalie",
+        "Noordrijn-Westfalen"
+      ],
       "kreis": "Köln",
+      "kreis_alternatives": [
+        "Koeln",
+        "Cologne",
+        "Kolonia",
+        "Kolín nad Rýnem",
+        "Keulen"
+      ],
       "city": "Köln",
+      "city_alternatives": [
+        "Koeln",
+        "Cologne",
+        "Kolonia",
+        "Kolín nad Rýnem",
+        "Keulen"
+      ],
+      "country_names": {
+        "en": "Germany",
+        "da": "Tyskland",
+        "pl": "Niemcy",
+        "cs": "Německo",
+        "fr": "Allemagne",
+        "lb": "Däitschland",
+        "nl": "Duitsland"
+      },
+      "land_names": {
+        "en": "North Rhine-Westphalia",
+        "pl": "Nadrenia Północna-Westfalia",
+        "cs": "Severní Porýní-Vestfálsko",
+        "fr": "Rhénanie-du-Nord-Westphalie",
+        "nl": "Noordrijn-Westfalen"
+      },
+      "kreis_names": {
+        "en": "Cologne",
+        "pl": "Kolonia",
+        "cs": "Kolín nad Rýnem",
+        "fr": "Cologne",
+        "nl": "Keulen"
+      },
+      "city_names": {
+        "en": "Cologne",
+        "pl": "Kolonia",
+        "cs": "Kolín nad Rýnem",
+        "fr": "Cologne",
+        "nl": "Keulen"
+      },
       "einzugsgebiet": "Rhein",
+      "water_alternatives": [
+        "Rhine"
+      ],
+      "water_names": {
+        "en": "Rhine"
+      },
       "mqtttopic": "edis/pegelonline/+/+/+/+/a6ee8177-107b-47dd-bcfd-30960ccc6e9c/+"
     },
     {
@@ -106,7 +232,7 @@
       "agency": "STANDORT DUISBURG",
       "longitude": 6.769891,
       "latitude": 51.225498,
-      "voiceServiceNumber": "+49228 286527 568",
+      "voiceServiceNumber": "+49 228 286527 568",
       "water": {
         "shortname": "RHEIN",
         "longname": "RHEIN"
@@ -117,10 +243,7 @@
           "longname": "ABFLUSS_ROHDATEN",
           "unit": "m³/s",
           "equidistance": 15,
-          "comment": {
-            "shortDescription": "Abflussermittlung unter W = 1cm aktuell nicht möglich",
-            "longDescription": "Abflussermittlung unter W = 1cm aktuell nicht möglich"
-          },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/2929/data.csv",
           "mqtttopic": "edis/pegelonline/+/+/+/+/8f7e5f92-1153-4f93-acba-ca48670c8ca9/Q",
           "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/8f7e5f92-1153-4f93-acba-ca48670c8ca9/Q/measurements.json"
         },
@@ -134,62 +257,81 @@
             "value": 24.529,
             "validFrom": "2019-11-01"
           },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/2930/data.csv",
           "mqtttopic": "edis/pegelonline/+/+/+/+/8f7e5f92-1153-4f93-acba-ca48670c8ca9/W",
           "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/8f7e5f92-1153-4f93-acba-ca48670c8ca9/W/measurements.json"
-        }
-      ],
-      "country": "Deutschland",
-      "land": "Nordrhein-Westfalen",
-      "kreis": "Düsseldorf",
-      "city": "Düsseldorf",
-      "einzugsgebiet": "Rhein",
-      "mqtttopic": "edis/pegelonline/+/+/+/+/8f7e5f92-1153-4f93-acba-ca48670c8ca9/+"
-    },
-    {
-      "uuid": "00000000-0000-0000-0000-000000000000",
-      "number": "0",
-      "shortname": "OHNE KOORDINATEN",
-      "longname": "OHNE KOORDINATEN",
-      "km": 688,
-      "agency": "STANDORT KÖLN",
-      "voiceServiceNumber": "+49228 286527 567",
-      "water": {
-        "shortname": "RHEIN",
-        "longname": "RHEIN"
-      },
-      "timeseries": [
-        {
-          "shortname": "Q",
-          "longname": "ABFLUSS_ROHDATEN",
-          "unit": "m³/s",
-          "equidistance": 15,
-          "comment": {
-            "shortDescription": "Abflussermittlung unter W = 50cm aktuell nicht möglich",
-            "longDescription": "Abflussermittlung unter W = 50cm aktuell nicht möglich"
-          },
-          "mqtttopic": "edis/pegelonline/+/+/+/+/00000000-0000-0000-0000-000000000000/Q",
-          "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/00000000-0000-0000-0000-000000000000/Q/measurements.json"
         },
         {
-          "shortname": "W",
-          "longname": "WASSERSTAND ROHDATEN",
+          "shortname": "WV",
+          "longname": "WASSERSTANDVORHERSAGE",
           "unit": "cm",
-          "equidistance": 15,
-          "gaugeZero": {
-            "unit": "m. ü. NHN",
-            "value": 35.038,
-            "validFrom": "2019-11-01"
+          "equidistance": 120,
+          "comment": {
+            "shortDescription": "nwv-bfg",
+            "longDescription": "Vorhersagen und Abschätzungen vom: 17.11.2026 um 07:00 Uhr, Quelle: Bundesanstalt für Gewässerkunde. Weitere Informationen zur Unterscheidung von Vorhersage und Abschätzung finden Sie auf den Seiten der Bundesanstalt für Gewässerkunde"
           },
-          "mqtttopic": "edis/pegelonline/+/+/+/+/00000000-0000-0000-0000-000000000000/W",
-          "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/00000000-0000-0000-0000-000000000000/W/measurements.json"
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/2941/data.csv",
+          "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/8f7e5f92-1153-4f93-acba-ca48670c8ca9/WV/measurements.json"
         }
       ],
       "country": "Deutschland",
+      "country_alternatives": [
+        "Germany",
+        "Tyskland",
+        "Niemcy",
+        "Německo",
+        "Allemagne",
+        "Däitschland",
+        "Duitsland"
+      ],
       "land": "Nordrhein-Westfalen",
-      "kreis": "Köln",
-      "city": "Köln",
+      "land_alternatives": [
+        "North Rhine-Westphalia",
+        "Nadrenia Północna-Westfalia",
+        "Severní Porýní-Vestfálsko",
+        "Rhénanie-du-Nord-Westphalie",
+        "Noordrijn-Westfalen"
+      ],
+      "kreis": "Düsseldorf",
+      "kreis_alternatives": [
+        "Duesseldorf",
+        "Dusseldorf"
+      ],
+      "city": "Düsseldorf",
+      "city_alternatives": [
+        "Duesseldorf",
+        "Dusseldorf"
+      ],
+      "country_names": {
+        "en": "Germany",
+        "da": "Tyskland",
+        "pl": "Niemcy",
+        "cs": "Německo",
+        "fr": "Allemagne",
+        "lb": "Däitschland",
+        "nl": "Duitsland"
+      },
+      "land_names": {
+        "en": "North Rhine-Westphalia",
+        "pl": "Nadrenia Północna-Westfalia",
+        "cs": "Severní Porýní-Vestfálsko",
+        "fr": "Rhénanie-du-Nord-Westphalie",
+        "nl": "Noordrijn-Westfalen"
+      },
+      "kreis_names": {
+        "en": "Dusseldorf"
+      },
+      "city_names": {
+        "en": "Dusseldorf"
+      },
       "einzugsgebiet": "Rhein",
-      "mqtttopic": "edis/pegelonline/+/+/+/+/00000000-0000-0000-0000-000000000000/+"
+      "water_alternatives": [
+        "Rhine"
+      ],
+      "water_names": {
+        "en": "Rhine"
+      },
+      "mqtttopic": "edis/pegelonline/+/+/+/+/8f7e5f92-1153-4f93-acba-ca48670c8ca9/+"
     }
   ]
 }

@@ -9,6 +9,7 @@
     "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/522286e2-b2b3-4d0d-9a11-01b3ea418c76/W/measurements.json",
     "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/7cb7461b-3530-4c01-8978-7f676b8f71ed/Q/measurements.json",
     "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/7cb7461b-3530-4c01-8978-7f676b8f71ed/W/measurements.json",
+    "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/7cb7461b-3530-4c01-8978-7f676b8f71ed/WV/measurements.json",
     "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/85d686f1-55b2-4d36-8dba-3207b50901a7/W/measurements.json",
     "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/f3dc8f07-c2bb-4b92-b0b0-4e01a395a2c6/W/measurements.json"
   ],
@@ -22,7 +23,7 @@
       "agency": "VERDEN",
       "longitude": 9.570881,
       "latitude": 52.762431,
-      "voiceServiceNumber": "+49228 286527 003",
+      "voiceServiceNumber": "+49 228 286527 003",
       "water": {
         "shortname": "ALLER",
         "longname": "ALLER"
@@ -33,6 +34,7 @@
           "longname": "WASSERSTAND ROHDATEN",
           "unit": "cm",
           "equidistance": 15,
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/22/data.csv",
           "mqtttopic": "edis/pegelonline/+/+/+/+/522286e2-b2b3-4d0d-9a11-01b3ea418c76/W",
           "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/522286e2-b2b3-4d0d-9a11-01b3ea418c76/W/measurements.json"
         }
@@ -40,15 +42,18 @@
       "country": "Deutschland",
       "country_alternatives": [
         "Germany",
+        "Tyskland",
         "Niemcy",
-        "Alemaña",
+        "Německo",
         "Allemagne",
+        "Däitschland",
         "Duitsland"
       ],
       "land": "Niedersachsen",
       "land_alternatives": [
         "Lower Saxony",
         "Dolna Saksonia",
+        "Dolní Sasko",
         "Basse-Saxe",
         "Nedersaksen"
       ],
@@ -57,6 +62,26 @@
         "Heide (arrondissement)",
         "HK"
       ],
+      "city": "Riethagen",
+      "country_names": {
+        "en": "Germany",
+        "da": "Tyskland",
+        "pl": "Niemcy",
+        "cs": "Německo",
+        "fr": "Allemagne",
+        "lb": "Däitschland",
+        "nl": "Duitsland"
+      },
+      "land_names": {
+        "en": "Lower Saxony",
+        "pl": "Dolna Saksonia",
+        "cs": "Dolní Sasko",
+        "fr": "Basse-Saxe",
+        "nl": "Nedersaksen"
+      },
+      "kreis_names": {
+        "fr": "Heide (arrondissement)"
+      },
       "einzugsgebiet": "Aller",
       "mqtttopic": "edis/pegelonline/+/+/+/+/522286e2-b2b3-4d0d-9a11-01b3ea418c76/+"
     },
@@ -69,7 +94,7 @@
       "agency": "STANDORT DRESDEN",
       "longitude": 14.235229,
       "latitude": 50.875762,
-      "voiceServiceNumber": "+49228 286527 067",
+      "voiceServiceNumber": "+49 228 286527 067",
       "water": {
         "shortname": "ELBE",
         "longname": "ELBE"
@@ -80,6 +105,7 @@
           "longname": "ABFLUSS_ROHDATEN",
           "unit": "m³/s",
           "equidistance": 15,
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/356/data.csv",
           "mqtttopic": "edis/pegelonline/+/+/+/+/7cb7461b-3530-4c01-8978-7f676b8f71ed/Q",
           "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/7cb7461b-3530-4c01-8978-7f676b8f71ed/Q/measurements.json"
         },
@@ -93,22 +119,38 @@
             "value": 116.2,
             "validFrom": "2019-11-01"
           },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/357/data.csv",
           "mqtttopic": "edis/pegelonline/+/+/+/+/7cb7461b-3530-4c01-8978-7f676b8f71ed/W",
           "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/7cb7461b-3530-4c01-8978-7f676b8f71ed/W/measurements.json"
+        },
+        {
+          "shortname": "WV",
+          "longname": "WASSERSTANDVORHERSAGE",
+          "unit": "cm",
+          "equidistance": 120,
+          "comment": {
+            "shortDescription": "wsa-md",
+            "longDescription": "Vorhersagen und Abschätzungen vom: 17.11.2026 um 06:00 Uhr, Quelle: WSA Elbe. Weitere Informationen zur Unterscheidung von Vorhersage und Abschätzung finden Sie auf den Seiten der Bundesanstalt für Gewässerkunde."
+          },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/363/data.csv",
+          "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/7cb7461b-3530-4c01-8978-7f676b8f71ed/WV/measurements.json"
         }
       ],
       "country": "Deutschland",
       "country_alternatives": [
         "Germany",
+        "Tyskland",
         "Niemcy",
-        "Alemaña",
+        "Německo",
         "Allemagne",
+        "Däitschland",
         "Duitsland"
       ],
       "land": "Sachsen",
       "land_alternatives": [
         "Saxony",
         "Saksonia",
+        "Sasko",
         "Saxe",
         "Saksen"
       ],
@@ -121,6 +163,33 @@
         "FTL",
         "SEB"
       ],
+      "city": "Schöna",
+      "city_alternatives": [
+        "Schoena"
+      ],
+      "country_names": {
+        "en": "Germany",
+        "da": "Tyskland",
+        "pl": "Niemcy",
+        "cs": "Německo",
+        "fr": "Allemagne",
+        "lb": "Däitschland",
+        "nl": "Duitsland"
+      },
+      "land_names": {
+        "en": "Saxony",
+        "pl": "Saksonia",
+        "cs": "Sasko",
+        "fr": "Saxe",
+        "nl": "Saksen"
+      },
+      "kreis_names": {
+        "fr": "Suisse-Saxonne-Monts-Métallifères-de-l'Est"
+      },
+      "einzugsgebiet": "Elbe",
+      "water_alternatives": [
+        "Elb"
+      ],
       "mqtttopic": "edis/pegelonline/+/+/+/+/7cb7461b-3530-4c01-8978-7f676b8f71ed/+"
     },
     {
@@ -132,7 +201,7 @@
       "agency": "STANDORT DRESDEN",
       "longitude": 13.929755,
       "latitude": 50.964585,
-      "voiceServiceNumber": "+49228 286527 068",
+      "voiceServiceNumber": "+49 228 286527 068",
       "water": {
         "shortname": "ELBE",
         "longname": "ELBE"
@@ -148,6 +217,7 @@
             "value": 108.026,
             "validFrom": "2019-11-01"
           },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/364/data.csv",
           "mqtttopic": "edis/pegelonline/+/+/+/+/85d686f1-55b2-4d36-8dba-3207b50901a7/W",
           "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/85d686f1-55b2-4d36-8dba-3207b50901a7/W/measurements.json"
         }
@@ -155,15 +225,18 @@
       "country": "Deutschland",
       "country_alternatives": [
         "Germany",
+        "Tyskland",
         "Niemcy",
-        "Alemaña",
+        "Německo",
         "Allemagne",
+        "Däitschland",
         "Duitsland"
       ],
       "land": "Sachsen",
       "land_alternatives": [
         "Saxony",
         "Saksonia",
+        "Sasko",
         "Saxe",
         "Saksen"
       ],
@@ -176,7 +249,36 @@
         "FTL",
         "SEB"
       ],
+      "city": "Pirna",
+      "city_alternatives": [
+        "Perno"
+      ],
+      "country_names": {
+        "en": "Germany",
+        "da": "Tyskland",
+        "pl": "Niemcy",
+        "cs": "Německo",
+        "fr": "Allemagne",
+        "lb": "Däitschland",
+        "nl": "Duitsland"
+      },
+      "land_names": {
+        "en": "Saxony",
+        "pl": "Saksonia",
+        "cs": "Sasko",
+        "fr": "Saxe",
+        "nl": "Saksen"
+      },
+      "kreis_names": {
+        "fr": "Suisse-Saxonne-Monts-Métallifères-de-l'Est"
+      },
+      "city_names": {
+        "cs": "Perno"
+      },
       "einzugsgebiet": "Elbe",
+      "water_alternatives": [
+        "Elb"
+      ],
       "mqtttopic": "edis/pegelonline/+/+/+/+/85d686f1-55b2-4d36-8dba-3207b50901a7/+"
     },
     {
@@ -188,7 +290,7 @@
       "agency": "STANDORT DRESDEN",
       "longitude": 12.823297,
       "latitude": 51.716993,
-      "voiceServiceNumber": "+49228 286527 074",
+      "voiceServiceNumber": "+49 228 286527 074",
       "water": {
         "shortname": "ELBE",
         "longname": "ELBE"
@@ -204,6 +306,7 @@
             "value": 68.794,
             "validFrom": "2019-11-01"
           },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/407/data.csv",
           "mqtttopic": "edis/pegelonline/+/+/+/+/f3dc8f07-c2bb-4b92-b0b0-4e01a395a2c6/W",
           "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/f3dc8f07-c2bb-4b92-b0b0-4e01a395a2c6/W/measurements.json"
         }
@@ -211,15 +314,18 @@
       "country": "Deutschland",
       "country_alternatives": [
         "Germany",
+        "Tyskland",
         "Niemcy",
-        "Alemaña",
+        "Německo",
         "Allemagne",
+        "Däitschland",
         "Duitsland"
       ],
       "land": "Sachsen-Anhalt",
       "land_alternatives": [
         "Saxony-Anhalt",
         "Saksonia-Anhalt",
+        "Sasko-Anhaltsko",
         "Saxe-Anhalt",
         "Saksen-Anhalt"
       ],
@@ -229,7 +335,27 @@
         "GHC",
         "JE"
       ],
+      "city": "Jessen (Elster)",
+      "country_names": {
+        "en": "Germany",
+        "da": "Tyskland",
+        "pl": "Niemcy",
+        "cs": "Německo",
+        "fr": "Allemagne",
+        "lb": "Däitschland",
+        "nl": "Duitsland"
+      },
+      "land_names": {
+        "en": "Saxony-Anhalt",
+        "pl": "Saksonia-Anhalt",
+        "cs": "Sasko-Anhaltsko",
+        "fr": "Saxe-Anhalt",
+        "nl": "Saksen-Anhalt"
+      },
       "einzugsgebiet": "Elbe",
+      "water_alternatives": [
+        "Elb"
+      ],
       "mqtttopic": "edis/pegelonline/+/+/+/+/f3dc8f07-c2bb-4b92-b0b0-4e01a395a2c6/+"
     }
   ]

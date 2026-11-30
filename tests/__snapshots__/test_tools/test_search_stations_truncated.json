@@ -13,6 +13,11 @@
       "mqtttopic": "edis/pegelonline/+/+/+/+/593647aa-9fea-43ec-a7d6-6476a76ae868/+",
       "parameters": [
         {
+          "longname": "ABFLUSS_ROHDATEN",
+          "shortname": "Q",
+          "unit": "m³/s"
+        },
+        {
           "longname": "WASSERSTAND ROHDATEN",
           "shortname": "W",
           "unit": "cm"
@@ -42,6 +47,11 @@
           "longname": "WASSERSTAND ROHDATEN",
           "shortname": "W",
           "unit": "cm"
+        },
+        {
+          "longname": "WASSERSTANDVORHERSAGE",
+          "shortname": "WV",
+          "unit": "cm"
         }
       ],
       "shortname": "KÖLN",
@@ -49,6 +59,6 @@
       "water": "RHEIN"
     }
   ],
-  "total_matches": 4,
+  "total_matches": 3,
   "truncated": true
 }

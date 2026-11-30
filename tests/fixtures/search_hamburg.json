@@ -17,9 +17,10 @@
       "longname": "ALTENGAMME",
       "km": 588.787,
       "agency": "STANDORT LAUENBURG",
+      "remark": "",
       "longitude": 10.29679,
       "latitude": 53.430844,
-      "voiceServiceNumber": "+49228 286527 108",
+      "voiceServiceNumber": "+49 228 286527 108",
       "water": {
         "shortname": "ELBE",
         "longname": "ELBE"
@@ -35,15 +36,67 @@
             "value": -5.021,
             "validFrom": "2019-11-01"
           },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/649/data.csv",
           "mqtttopic": "edis/pegelonline/+/+/+/+/2ee12b9a-f7fd-4856-82b9-6bdd850c2bba/W",
           "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/2ee12b9a-f7fd-4856-82b9-6bdd850c2bba/W/measurements.json"
         }
       ],
       "country": "Deutschland",
+      "country_alternatives": [
+        "Germany",
+        "Tyskland",
+        "Niemcy",
+        "Německo",
+        "Allemagne",
+        "Däitschland",
+        "Duitsland"
+      ],
       "land": "Hamburg",
+      "land_alternatives": [
+        "Hamborg",
+        "Hamburk",
+        "Hambourg"
+      ],
       "kreis": "Hamburg",
+      "kreis_alternatives": [
+        "Hamborg",
+        "Hamburk",
+        "Hambourg"
+      ],
       "city": "Hamburg",
+      "city_alternatives": [
+        "Hamborg",
+        "Hamburk",
+        "Hambourg"
+      ],
+      "country_names": {
+        "en": "Germany",
+        "da": "Tyskland",
+        "pl": "Niemcy",
+        "cs": "Německo",
+        "fr": "Allemagne",
+        "lb": "Däitschland",
+        "nl": "Duitsland"
+      },
+      "land_names": {
+        "da": "Hamborg",
+        "cs": "Hamburk",
+        "fr": "Hambourg"
+      },
+      "kreis_names": {
+        "da": "Hamborg",
+        "cs": "Hamburk",
+        "fr": "Hambourg"
+      },
+      "city_names": {
+        "da": "Hamborg",
+        "cs": "Hamburk",
+        "fr": "Hambourg"
+      },
       "einzugsgebiet": "Elbe",
+      "water_alternatives": [
+        "Elb"
+      ],
       "mqtttopic": "edis/pegelonline/+/+/+/+/2ee12b9a-f7fd-4856-82b9-6bdd850c2bba/+"
     },
     {
@@ -53,9 +106,10 @@
       "longname": "ZOLLENSPIEKER",
       "km": 598.159,
       "agency": "STANDORT LAUENBURG",
+      "remark": "",
       "longitude": 10.185374,
       "latitude": 53.398709,
-      "voiceServiceNumber": "+49228 286527 109",
+      "voiceServiceNumber": "+49 228 286527 109",
       "water": {
         "shortname": "ELBE",
         "longname": "ELBE"
@@ -71,15 +125,67 @@
             "value": -5.036,
             "validFrom": "2019-11-01"
           },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/654/data.csv",
           "mqtttopic": "edis/pegelonline/+/+/+/+/3de8ea26-ab29-4e46-adad-06198ba2e0b7/W",
           "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/3de8ea26-ab29-4e46-adad-06198ba2e0b7/W/measurements.json"
         }
       ],
       "country": "Deutschland",
+      "country_alternatives": [
+        "Germany",
+        "Tyskland",
+        "Niemcy",
+        "Německo",
+        "Allemagne",
+        "Däitschland",
+        "Duitsland"
+      ],
       "land": "Hamburg",
+      "land_alternatives": [
+        "Hamborg",
+        "Hamburk",
+        "Hambourg"
+      ],
       "kreis": "Hamburg",
+      "kreis_alternatives": [
+        "Hamborg",
+        "Hamburk",
+        "Hambourg"
+      ],
       "city": "Hamburg",
+      "city_alternatives": [
+        "Hamborg",
+        "Hamburk",
+        "Hambourg"
+      ],
+      "country_names": {
+        "en": "Germany",
+        "da": "Tyskland",
+        "pl": "Niemcy",
+        "cs": "Německo",
+        "fr": "Allemagne",
+        "lb": "Däitschland",
+        "nl": "Duitsland"
+      },
+      "land_names": {
+        "da": "Hamborg",
+        "cs": "Hamburk",
+        "fr": "Hambourg"
+      },
+      "kreis_names": {
+        "da": "Hamborg",
+        "cs": "Hamburk",
+        "fr": "Hambourg"
+      },
+      "city_names": {
+        "da": "Hamborg",
+        "cs": "Hamburk",
+        "fr": "Hambourg"
+      },
       "einzugsgebiet": "Elbe",
+      "water_alternatives": [
+        "Elb"
+      ],
       "mqtttopic": "edis/pegelonline/+/+/+/+/3de8ea26-ab29-4e46-adad-06198ba2e0b7/+"
     },
     {
@@ -91,7 +197,7 @@
       "agency": "HAMBURG PORT AUTHORITY",
       "longitude": 10.064018,
       "latitude": 53.461414,
-      "voiceServiceNumber": "+49228 286527 111",
+      "voiceServiceNumber": "+49 228 286527 111",
       "water": {
         "shortname": "ELBE",
         "longname": "ELBE"
@@ -107,15 +213,67 @@
             "value": -5.017,
             "validFrom": "2019-11-01"
           },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/664/data.csv",
           "mqtttopic": "edis/pegelonline/+/+/+/+/ae1b91d0-e746-4f65-9f64-2d2e23603a82/W",
           "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/ae1b91d0-e746-4f65-9f64-2d2e23603a82/W/measurements.json"
         }
       ],
       "country": "Deutschland",
+      "country_alternatives": [
+        "Germany",
+        "Tyskland",
+        "Niemcy",
+        "Německo",
+        "Allemagne",
+        "Däitschland",
+        "Duitsland"
+      ],
       "land": "Hamburg",
+      "land_alternatives": [
+        "Hamborg",
+        "Hamburk",
+        "Hambourg"
+      ],
       "kreis": "Hamburg",
+      "kreis_alternatives": [
+        "Hamborg",
+        "Hamburk",
+        "Hambourg"
+      ],
       "city": "Hamburg",
+      "city_alternatives": [
+        "Hamborg",
+        "Hamburk",
+        "Hambourg"
+      ],
+      "country_names": {
+        "en": "Germany",
+        "da": "Tyskland",
+        "pl": "Niemcy",
+        "cs": "Německo",
+        "fr": "Allemagne",
+        "lb": "Däitschland",
+        "nl": "Duitsland"
+      },
+      "land_names": {
+        "da": "Hamborg",
+        "cs": "Hamburk",
+        "fr": "Hambourg"
+      },
+      "kreis_names": {
+        "da": "Hamborg",
+        "cs": "Hamburk",
+        "fr": "Hambourg"
+      },
+      "city_names": {
+        "da": "Hamborg",
+        "cs": "Hamburk",
+        "fr": "Hambourg"
+      },
       "einzugsgebiet": "Elbe",
+      "water_alternatives": [
+        "Elb"
+      ],
       "mqtttopic": "edis/pegelonline/+/+/+/+/ae1b91d0-e746-4f65-9f64-2d2e23603a82/+"
     }
   ]

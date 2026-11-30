@@ -1,5 +1,5 @@
 {
-  "returned": 4,
+  "returned": 3,
   "stations": [
     {
       "agency": "STANDORT KÖLN",
@@ -12,6 +12,11 @@
       "longname": "BONN",
       "mqtttopic": "edis/pegelonline/+/+/+/+/593647aa-9fea-43ec-a7d6-6476a76ae868/+",
       "parameters": [
+        {
+          "longname": "ABFLUSS_ROHDATEN",
+          "shortname": "Q",
+          "unit": "m³/s"
+        },
         {
           "longname": "WASSERSTAND ROHDATEN",
           "shortname": "W",
@@ -42,6 +47,11 @@
           "longname": "WASSERSTAND ROHDATEN",
           "shortname": "W",
           "unit": "cm"
+        },
+        {
+          "longname": "WASSERSTANDVORHERSAGE",
+          "shortname": "WV",
+          "unit": "cm"
         }
       ],
       "shortname": "KÖLN",
@@ -68,39 +78,18 @@
           "longname": "WASSERSTAND ROHDATEN",
           "shortname": "W",
           "unit": "cm"
+        },
+        {
+          "longname": "WASSERSTANDVORHERSAGE",
+          "shortname": "WV",
+          "unit": "cm"
         }
       ],
       "shortname": "DÜSSELDORF",
       "uuid": "8f7e5f92-1153-4f93-acba-ca48670c8ca9",
       "water": "RHEIN"
-    },
-    {
-      "agency": "STANDORT KÖLN",
-      "country": "Deutschland",
-      "einzugsgebiet": "Rhein",
-      "kreis": "Köln",
-      "land": "Nordrhein-Westfalen",
-      "latitude": null,
-      "longitude": null,
-      "longname": "OHNE KOORDINATEN",
-      "mqtttopic": "edis/pegelonline/+/+/+/+/00000000-0000-0000-0000-000000000000/+",
-      "parameters": [
-        {
-          "longname": "ABFLUSS_ROHDATEN",
-          "shortname": "Q",
-          "unit": "m³/s"
-        },
-        {
-          "longname": "WASSERSTAND ROHDATEN",
-          "shortname": "W",
-          "unit": "cm"
-        }
-      ],
-      "shortname": "OHNE KOORDINATEN",
-      "uuid": "00000000-0000-0000-0000-000000000000",
-      "water": "RHEIN"
     }
   ],
-  "total_matches": 4,
+  "total_matches": 3,
   "truncated": false
 }

@@ -150,7 +150,7 @@ async def test_search_stations_truncated(client, respx_mock, snapshot_json):
     result = await client.call_tool("search_stations", {"gewaesser": "Rhein", "limit": 2})
 
     data = result.structured_content
-    assert data["total_matches"] == 4
+    assert data["total_matches"] == 3
     assert data["returned"] == 2
     assert data["truncated"] is True
     assert len(data["stations"]) == 2
@@ -208,12 +208,12 @@ async def test_list_search_values(client, respx_mock, snapshot_json):
             "agency",
             [
                 ("HAMBURG PORT AUTHORITY", 1), ("STANDORT DUISBURG", 1),
-                ("STANDORT KÖLN", 3), ("STANDORT LAUENBURG", 2),
+                ("STANDORT KÖLN", 2), ("STANDORT LAUENBURG", 2),
             ],
         ),
-        ("einzugsgebiet", [("Elbe", 3), ("Rhein", 4)]),
-        ("kreis", [("Bonn", 1), ("Düsseldorf", 1), ("Hamburg", 3), ("Köln", 2)]),
-        ("country", [("Deutschland", 7)]),
+        ("einzugsgebiet", [("Elbe", 3), ("Rhein", 3)]),
+        ("kreis", [("Bonn", 1), ("Düsseldorf", 1), ("Hamburg", 3), ("Köln", 1)]),
+        ("country", [("Deutschland", 6)]),
     ],
 )
 async def test_list_search_values_counts_stations(client, respx_mock, field, expected):
@@ -238,7 +238,7 @@ async def test_list_search_values_of_water_bodies(client, respx_mock):
     assert result.structured_content["values"] == [
         {"value": "ELBE", "longnames": ["ELBE"], "stations": 3},
         {"value": "NOK", "longnames": ["NORD-OSTSEE-KANAL"], "stations": 1},
-        {"value": "RHEIN", "longnames": ["RHEIN"], "stations": 3},
+        {"value": "RHEIN", "longnames": ["RHEIN"], "stations": 2},
     ]
 
 
@@ -251,19 +251,19 @@ async def test_list_search_values_of_parameters(client, respx_mock):
 
     result = await client.call_tool("list_search_values", {"field": "parameter"})
 
-    # W includes Bonn, whose single timeseries comes as a dict
     assert result.structured_content["values"] == [
         {"value": "Q", "longnames": ["ABFLUSS", "ABFLUSS_ROHDATEN"], "stations": 3},
-        {"value": "W", "longnames": ["WASSERSTAND ROHDATEN"], "stations": 7},
+        {"value": "W", "longnames": ["WASSERSTAND ROHDATEN"], "stations": 6},
+        {"value": "WV", "longnames": ["WASSERSTANDVORHERSAGE"], "stations": 2},
     ]
 
 
 @pytest.mark.parametrize(
     ("field", "expected"),
     [
-        ("kreis", [("Düsseldorf", 1), ("Hamburg", 3), ("Köln", 2)]),
-        ("gewaesser", [("ELBE", 3), ("RHEIN", 3)]),
-        ("parameter", [("Q", 3), ("W", 6)]),
+        ("kreis", [("Düsseldorf", 1), ("Hamburg", 3), ("Köln", 1)]),
+        ("gewaesser", [("ELBE", 3), ("RHEIN", 2)]),
+        ("parameter", [("Q", 2), ("W", 5), ("WV", 2)]),
     ],
 )
 async def test_list_search_values_skips_missing_values(client, respx_mock, field, expected):
@@ -320,7 +320,11 @@ async def test_get_station_info_tolerates_missing_fields(client, respx_mock):
 
 
 async def test_find_nearest_stations(client, respx_mock, snapshot_json):
-    route = respx_mock.get(SEARCH_URL).respond(json=load_fixture("search_rhein"))
+    # Live, some stations have no coordinates; here Düsseldorf
+    data = load_fixture("search_rhein")
+    for key in ("latitude", "longitude"):
+        del data["stations"][2][key]
+    route = respx_mock.get(SEARCH_URL).respond(json=data)
 
     result = await client.call_tool(
         "find_nearest_stations",
@@ -329,11 +333,8 @@ async def test_find_nearest_stations(client, respx_mock, snapshot_json):
 
     assert "bbox" in route.calls.last.request.url.params
     data = result.structured_content
-    # Köln and Bonn lie within 30 km; Düsseldorf is too far, and the station
-    # without coordinates is skipped.
+    # Köln and Bonn lie within 30 km; Düsseldorf, without coordinates, is skipped
     assert [s["longname"] for s in data["stations"]] == ["KÖLN", "BONN"]
-    # Bonn's single-dict timeseries is normalized to a list
-    assert len(data["stations"][1]["parameters"]) == 1
     assert data == snapshot_json
 
 

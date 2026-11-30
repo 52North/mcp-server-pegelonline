@@ -183,11 +183,11 @@ def test_station_summary():
 
     assert summary["uuid"] == "a6ee8177-107b-47dd-bcfd-30960ccc6e9c"
     assert summary["water"] == "RHEIN"
-    assert [p["shortname"] for p in summary["parameters"]] == ["Q", "W"]
+    assert [p["shortname"] for p in summary["parameters"]] == ["Q", "W", "WV"]
 
 
 def test_station_summary_single_dict_timeseries():
-    summary = station_summary(rhein_station("BONN"))
+    summary = station_summary({"uuid": "x", "longname": "X", "timeseries": W})
 
     assert summary["parameters"] == [
         {"shortname": "W", "longname": "WASSERSTAND ROHDATEN", "unit": "cm"}
