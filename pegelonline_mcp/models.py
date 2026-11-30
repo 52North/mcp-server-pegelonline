@@ -44,6 +44,8 @@ class FoundStation(StationSummary):
     country: str | None
     land: str | None
     kreis: str | None
+    # The place the filter ort matches
+    city: str | None
     einzugsgebiet: str | None
 
 

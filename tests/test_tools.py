@@ -215,14 +215,14 @@ async def test_search_stations_tolerates_missing_fields(client, respx_mock):
     # validates every response against the output schema, so the schema has to
     # allow that or the whole call fails.
     data = load_fixture("search_rhein")
-    for key in ("kreis", "einzugsgebiet", "land", "water", "mqtttopic"):
+    for key in ("kreis", "city", "einzugsgebiet", "land", "water", "mqtttopic"):
         del data["stations"][0][key]
     respx_mock.get(SEARCH_URL).respond(json=data)
 
     result = await client.call_tool("search_stations", {"gewaesser": "Rhein"})
 
     station = result.structured_content["stations"][0]
-    for key in ("kreis", "einzugsgebiet", "land", "water", "mqtttopic"):
+    for key in ("kreis", "city", "einzugsgebiet", "land", "water", "mqtttopic"):
         assert station[key] is None, key
 
 

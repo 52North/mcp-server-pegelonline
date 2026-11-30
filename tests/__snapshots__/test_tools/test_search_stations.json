@@ -3,6 +3,7 @@
   "stations": [
     {
       "agency": "STANDORT KÖLN",
+      "city": "Bonn",
       "country": "Deutschland",
       "einzugsgebiet": "Rhein",
       "kreis": "Bonn",
@@ -29,6 +30,7 @@
     },
     {
       "agency": "STANDORT KÖLN",
+      "city": "Köln",
       "country": "Deutschland",
       "einzugsgebiet": "Rhein",
       "kreis": "Köln",
@@ -60,6 +62,7 @@
     },
     {
       "agency": "STANDORT DUISBURG",
+      "city": "Düsseldorf",
       "country": "Deutschland",
       "einzugsgebiet": "Rhein",
       "kreis": "Düsseldorf",

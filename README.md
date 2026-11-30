@@ -230,8 +230,8 @@ only a whole short or long name, the long name also without the suffix
 
 Each station is returned in compact form: UUID, names, agency, water body,
 coordinates, MQTT topic, observation parameters and its `country`, `land`,
-`kreis` and `einzugsgebiet`, so exact matches can be checked. Further details
-come from `get_station_info`.
+`kreis`, `city` (the place `ort` matches) and `einzugsgebiet`, so exact matches
+can be checked. Further details come from `get_station_info`.
 
 ### `list_search_values`
 

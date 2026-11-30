@@ -72,7 +72,8 @@ async def search_stations(
 
     Each station comes in compact form: uuid, names, agency, water body,
     coordinates, MQTT topic, observation parameters and the country, land,
-    kreis and einzugsgebiet it lies in. Use get_station_info for details.
+    kreis, city (the place ort matches) and einzugsgebiet it lies in. Use
+    get_station_info for details.
 
     Args:
         station: Search by station name (e.g., 'Köln').
@@ -138,6 +139,7 @@ async def search_stations(
                 "country": s.get("country"),
                 "land": s.get("land"),
                 "kreis": s.get("kreis"),
+                "city": s.get("city"),
                 "einzugsgebiet": s.get("einzugsgebiet"),
             }
             for s in stations
