@@ -198,6 +198,8 @@ Searches for stations with the following optional parameters:
 - `country`: Country (e.g., 'Deutschland').
 - `einzugsgebiet`: Catchment area (e.g., 'Ems').
 - `kreis`: District (e.g., 'Emsland').
+- `ort`: Place, the city, town, village or municipality from OpenStreetMap (e.g.,
+  'Köln').
 - `parameter`: Observation parameter, its whole short or long name (e.g., 'WT' for
   water temperature).
 - `bbox`: Bounding box (minLon, minLat, maxLon, maxLat).
@@ -212,9 +214,11 @@ The API combines multiple parameters with a logical AND, `q` included:
 Text filters match case-insensitive substrings, also of alternative (e.g.,
 English) names: `land='Sachsen'` also returns stations in Niedersachsen and
 Sachsen-Anhalt, 221 in all. With `match='exact'`, `station`, `gewaesser`,
-`agency`, `land`, `country`, `einzugsgebiet` and `kreis` take only whole names or
-whole alternative names: `land='Sachsen'` then finds the 6 stations in Sachsen,
-`land='Saxony'` the same. `gewaesser` takes a long name only as a whole:
+`agency`, `land`, `country`, `einzugsgebiet`, `kreis` and `ort` take only whole
+names or whole alternative names: `land='Sachsen'` then finds the 6 stations in
+Sachsen, `land='Saxony'` the same. `ort='Dresden'` finds the one station in
+Dresden, while `q='Dresden'` also matches the agency `STANDORT DRESDEN` and finds
+16. `gewaesser` takes a long name only as a whole:
 `gewaesser='Nord-Ostsee-Kanal'` finds the 8 stations of `NOK`. `parameter` takes
 only a whole short or long name, the long name also without the suffix
 `ROHDATEN`: `parameter='Wassertemperatur'` finds the same 141 stations as

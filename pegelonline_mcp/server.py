@@ -26,10 +26,11 @@ Gauge stations (Pegel) on German federal waterways from Pegelonline (WSV).
 Only federal waterways are covered; smaller rivers and streams have no stations here.
 
 Workflow:
-- Locate stations with search_stations (by name, water body, state, ...) or,
-  for a place or coordinate, with find_nearest_stations. Use show_stations_map
-  instead when the user asks for a map of the stations around a place, and
-  show_water_level_map for a map of a whole water body or of Germany.
+- Locate stations with search_stations (by name, water body, state, place,
+  ...) or, around a place or coordinate, with find_nearest_stations. Use
+  show_stations_map instead when the user asks for a map of the stations
+  around a place, and show_water_level_map for a map of a whole water body
+  or of Germany.
 - When a search_stations filter finds nothing or too much, look up its values
   with list_search_values (e.g., the short and long names gewaesser and
   parameter take).

@@ -167,6 +167,17 @@ async def test_search_stations_matches_whole_names(client, respx_mock):
     assert {s["land"] for s in result.structured_content["stations"]} == {"Sachsen"}
 
 
+async def test_search_stations_by_place(client, respx_mock):
+    data = load_fixture("search_rhein")
+    data["stations"] = [s for s in data["stations"] if s["longname"] == "KÖLN"]
+    route = respx_mock.get(SEARCH_URL).respond(json=data)
+
+    result = await client.call_tool("search_stations", {"ort": "Köln", "match": "exact"})
+
+    assert dict(route.calls.last.request.url.params) == {"ort": "Köln", "match": "exact"}
+    assert [s["longname"] for s in result.structured_content["stations"]] == ["KÖLN"]
+
+
 async def test_search_stations_is_compact(client, respx_mock):
     # Recorded land=Sachsen response, raw with alternative names and phone
     # numbers; the substring search also matched Niedersachsen and Sachsen-Anhalt.

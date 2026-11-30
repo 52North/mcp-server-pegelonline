@@ -53,6 +53,7 @@ async def search_stations(
     country: str | None = None,
     einzugsgebiet: str | None = None,
     kreis: str | None = None,
+    ort: str | None = None,
     parameter: str | None = None,
     bbox: str | None = None,
     q: str | None = None,
@@ -82,12 +83,14 @@ async def search_stations(
         country: Search by country (e.g., 'Deutschland').
         einzugsgebiet: Search by catchment area (e.g., 'Ems').
         kreis: Search by district/county (e.g., 'Emsland').
+        ort: Search by place, the city, town, village or municipality from
+            OpenStreetMap (e.g., 'Köln').
         parameter: Search by observation parameter, its whole short or long
             name (e.g., 'WT' for water temperature).
         bbox: Search by bounding box (minLon, minLat, maxLon, maxLat, e.g., '7,52,8,53').
         q: General search across all fields, also alternative names (e.g., 'Havel').
-        match: How station, gewaesser, agency, land, country, einzugsgebiet
-            and kreis compare: 'contains' (default) also finds parts of a name,
+        match: How station, gewaesser, agency, land, country, einzugsgebiet,
+            kreis and ort compare: 'contains' (default) also finds parts of a name,
             'exact' only whole names. q, parameter and bbox stay as they are.
         limit: Maximum number of stations to return (default: 50). The response
             reports the total number of matches, so a truncated result is visible.
@@ -100,6 +103,7 @@ async def search_stations(
         "country": country,
         "einzugsgebiet": einzugsgebiet,
         "kreis": kreis,
+        "ort": ort,
         "parameter": parameter,
         "bbox": bbox,
         "q": q,
