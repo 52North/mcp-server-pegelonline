@@ -202,6 +202,7 @@ Searches for stations with the following optional parameters:
   water temperature).
 - `bbox`: Bounding box (minLon, minLat, maxLon, maxLat).
 - `q`: General search query.
+- `match`: How the text filters compare: `contains` (default) or `exact`.
 
 The API combines multiple parameters with a logical AND, `q` included:
 `q=Havel&land=Berlin` returns 2 of the 89 stations `q=Havel` finds. An optional
@@ -210,7 +211,10 @@ The API combines multiple parameters with a logical AND, `q` included:
 
 Text filters match case-insensitive substrings, also of alternative (e.g.,
 English) names: `land='Sachsen'` also returns stations in Niedersachsen and
-Sachsen-Anhalt. `gewaesser` takes a long name only as a whole:
+Sachsen-Anhalt, 221 in all. With `match='exact'`, `station`, `gewaesser`,
+`agency`, `land`, `country`, `einzugsgebiet` and `kreis` take only whole names or
+whole alternative names: `land='Sachsen'` then finds the 6 stations in Sachsen,
+`land='Saxony'` the same. `gewaesser` takes a long name only as a whole:
 `gewaesser='Nord-Ostsee-Kanal'` finds the 8 stations of `NOK`. `parameter` takes
 only a whole short or long name, the long name also without the suffix
 `ROHDATEN`: `parameter='Wassertemperatur'` finds the same 141 stations as

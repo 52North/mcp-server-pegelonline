@@ -157,6 +157,16 @@ async def test_search_stations_truncated(client, respx_mock, snapshot_json):
     assert data == snapshot_json
 
 
+async def test_search_stations_matches_whole_names(client, respx_mock):
+    route = respx_mock.get(SEARCH_URL).respond(json=load_fixture("search_sachsen_exact"))
+
+    result = await client.call_tool("search_stations", {"land": "Sachsen", "match": "exact"})
+
+    assert dict(route.calls.last.request.url.params) == {"land": "Sachsen", "match": "exact"}
+    # Recorded land=Sachsen&match=exact response: no Niedersachsen or Sachsen-Anhalt
+    assert {s["land"] for s in result.structured_content["stations"]} == {"Sachsen"}
+
+
 async def test_search_stations_is_compact(client, respx_mock):
     # Recorded land=Sachsen response, raw with alternative names and phone
     # numbers; the substring search also matched Niedersachsen and Sachsen-Anhalt.
@@ -1490,6 +1500,7 @@ async def test_upstream_failures_raise_tool_error(client, respx_mock, mock, mess
     [
         ("search_stations", {"limit": 0}, "limit"),
         ("search_stations", {"limit": 1001}, "limit"),
+        ("search_stations", {"land": "Sachsen", "match": "fuzzy"}, "match"),
         ("find_nearest_stations", {**KOELN, "limit": 0}, "limit"),
         ("find_nearest_stations", {**KOELN, "radius_km": 0}, "radius_km"),
         ("find_nearest_stations", {**KOELN, "radius_km": 1001}, "radius_km"),

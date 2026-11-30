@@ -14,6 +14,7 @@ from pegelonline_mcp.constraints import (
     Count,
     Latitude,
     Longitude,
+    Match,
     RadiusKm,
     SearchField,
 )
@@ -55,16 +56,18 @@ async def search_stations(
     parameter: str | None = None,
     bbox: str | None = None,
     q: str | None = None,
+    match: Match | None = None,
     limit: Count = 50
 ) -> SearchResult:
     """
     Search for Pegelonline stations using various optional parameters.
     Multiple parameters, q included, are combined with AND. Text filters match
     case-insensitive substrings, also of alternative (e.g., English) names:
-    land='Sachsen' also returns stations in Niedersachsen and Sachsen-Anhalt,
-    so check the returned fields when an exact match matters. parameter
-    takes only a whole short or long name, gewaesser a long name only as a
-    whole. list_search_values lists the values of each filter.
+    land='Sachsen' also returns stations in Niedersachsen and Sachsen-Anhalt.
+    With match='exact' they take only whole names or alternative names, so
+    land='Sachsen' finds only Sachsen. parameter takes only a whole short or
+    long name, gewaesser a long name only as a whole. list_search_values
+    lists the values of each filter.
 
     Each station comes in compact form: uuid, names, agency, water body,
     coordinates, MQTT topic, observation parameters and the country, land,
@@ -83,6 +86,9 @@ async def search_stations(
             name (e.g., 'WT' for water temperature).
         bbox: Search by bounding box (minLon, minLat, maxLon, maxLat, e.g., '7,52,8,53').
         q: General search across all fields, also alternative names (e.g., 'Havel').
+        match: How station, gewaesser, agency, land, country, einzugsgebiet
+            and kreis compare: 'contains' (default) also finds parts of a name,
+            'exact' only whole names. q, parameter and bbox stay as they are.
         limit: Maximum number of stations to return (default: 50). The response
             reports the total number of matches, so a truncated result is visible.
     """
@@ -96,7 +102,8 @@ async def search_stations(
         "kreis": kreis,
         "parameter": parameter,
         "bbox": bbox,
-        "q": q
+        "q": q,
+        "match": match,
     }
     # Remove None values
     params = {k: v for k, v in params.items() if v is not None}

@@ -1,0 +1,210 @@
+{
+  "mqtttopics": [
+    "edis/pegelonline/+/+/+/+/7cb7461b-3530-4c01-8978-7f676b8f71ed/+",
+    "edis/pegelonline/+/+/+/+/85d686f1-55b2-4d36-8dba-3207b50901a7/+"
+  ],
+  "pegelonlinelinks": [
+    "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/7cb7461b-3530-4c01-8978-7f676b8f71ed/Q/measurements.json",
+    "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/7cb7461b-3530-4c01-8978-7f676b8f71ed/W/measurements.json",
+    "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/7cb7461b-3530-4c01-8978-7f676b8f71ed/WV/measurements.json",
+    "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/85d686f1-55b2-4d36-8dba-3207b50901a7/W/measurements.json"
+  ],
+  "stations": [
+    {
+      "uuid": "7cb7461b-3530-4c01-8978-7f676b8f71ed",
+      "number": "501010",
+      "shortname": "SCHÖNA",
+      "longname": "SCHÖNA",
+      "km": 2.05,
+      "agency": "STANDORT DRESDEN",
+      "longitude": 14.235229,
+      "latitude": 50.875762,
+      "voiceServiceNumber": "+49 228 286527 067",
+      "water": {
+        "shortname": "ELBE",
+        "longname": "ELBE"
+      },
+      "timeseries": [
+        {
+          "shortname": "Q",
+          "longname": "ABFLUSS_ROHDATEN",
+          "unit": "m³/s",
+          "equidistance": 15,
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/356/data.csv",
+          "mqtttopic": "edis/pegelonline/+/+/+/+/7cb7461b-3530-4c01-8978-7f676b8f71ed/Q",
+          "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/7cb7461b-3530-4c01-8978-7f676b8f71ed/Q/measurements.json"
+        },
+        {
+          "shortname": "W",
+          "longname": "WASSERSTAND ROHDATEN",
+          "unit": "cm",
+          "equidistance": 15,
+          "gaugeZero": {
+            "unit": "m. ü. NHN",
+            "value": 116.2,
+            "validFrom": "2019-11-01"
+          },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/357/data.csv",
+          "mqtttopic": "edis/pegelonline/+/+/+/+/7cb7461b-3530-4c01-8978-7f676b8f71ed/W",
+          "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/7cb7461b-3530-4c01-8978-7f676b8f71ed/W/measurements.json"
+        },
+        {
+          "shortname": "WV",
+          "longname": "WASSERSTANDVORHERSAGE",
+          "unit": "cm",
+          "equidistance": 120,
+          "comment": {
+            "shortDescription": "wsa-md",
+            "longDescription": "Vorhersagen und Abschätzungen vom: 17.11.2026 um 06:00 Uhr, Quelle: WSA Elbe. Weitere Informationen zur Unterscheidung von Vorhersage und Abschätzung finden Sie auf den Seiten der Bundesanstalt für Gewässerkunde."
+          },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/363/data.csv",
+          "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/7cb7461b-3530-4c01-8978-7f676b8f71ed/WV/measurements.json"
+        }
+      ],
+      "country": "Deutschland",
+      "country_alternatives": [
+        "Germany",
+        "Tyskland",
+        "Niemcy",
+        "Německo",
+        "Allemagne",
+        "Däitschland",
+        "Duitsland"
+      ],
+      "land": "Sachsen",
+      "land_alternatives": [
+        "Saxony",
+        "Saksonia",
+        "Sasko",
+        "Saxe",
+        "Saksen"
+      ],
+      "kreis": "Sächsische Schweiz-Osterzgebirge",
+      "kreis_alternatives": [
+        "Saechsische Schweiz-Osterzgebirge",
+        "Suisse-Saxonne-Monts-Métallifères-de-l'Est",
+        "PIR",
+        "DW",
+        "FTL",
+        "SEB"
+      ],
+      "city": "Schöna",
+      "city_alternatives": [
+        "Schoena"
+      ],
+      "country_names": {
+        "en": "Germany",
+        "da": "Tyskland",
+        "pl": "Niemcy",
+        "cs": "Německo",
+        "fr": "Allemagne",
+        "lb": "Däitschland",
+        "nl": "Duitsland"
+      },
+      "land_names": {
+        "en": "Saxony",
+        "pl": "Saksonia",
+        "cs": "Sasko",
+        "fr": "Saxe",
+        "nl": "Saksen"
+      },
+      "kreis_names": {
+        "fr": "Suisse-Saxonne-Monts-Métallifères-de-l'Est"
+      },
+      "einzugsgebiet": "Elbe",
+      "water_alternatives": [
+        "Elb"
+      ],
+      "mqtttopic": "edis/pegelonline/+/+/+/+/7cb7461b-3530-4c01-8978-7f676b8f71ed/+"
+    },
+    {
+      "uuid": "85d686f1-55b2-4d36-8dba-3207b50901a7",
+      "number": "501040",
+      "shortname": "PIRNA",
+      "longname": "PIRNA",
+      "km": 34.67,
+      "agency": "STANDORT DRESDEN",
+      "longitude": 13.929755,
+      "latitude": 50.964585,
+      "voiceServiceNumber": "+49 228 286527 068",
+      "water": {
+        "shortname": "ELBE",
+        "longname": "ELBE"
+      },
+      "timeseries": [
+        {
+          "shortname": "W",
+          "longname": "WASSERSTAND ROHDATEN",
+          "unit": "cm",
+          "equidistance": 15,
+          "gaugeZero": {
+            "unit": "m. ü. NHN",
+            "value": 108.026,
+            "validFrom": "2019-11-01"
+          },
+          "sensorweblink": "https://test.sensor-gdi.de/webservices/gis/gdi-sos/api/datasets/364/data.csv",
+          "mqtttopic": "edis/pegelonline/+/+/+/+/85d686f1-55b2-4d36-8dba-3207b50901a7/W",
+          "pegelonlinelink": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/85d686f1-55b2-4d36-8dba-3207b50901a7/W/measurements.json"
+        }
+      ],
+      "country": "Deutschland",
+      "country_alternatives": [
+        "Germany",
+        "Tyskland",
+        "Niemcy",
+        "Německo",
+        "Allemagne",
+        "Däitschland",
+        "Duitsland"
+      ],
+      "land": "Sachsen",
+      "land_alternatives": [
+        "Saxony",
+        "Saksonia",
+        "Sasko",
+        "Saxe",
+        "Saksen"
+      ],
+      "kreis": "Sächsische Schweiz-Osterzgebirge",
+      "kreis_alternatives": [
+        "Saechsische Schweiz-Osterzgebirge",
+        "Suisse-Saxonne-Monts-Métallifères-de-l'Est",
+        "PIR",
+        "DW",
+        "FTL",
+        "SEB"
+      ],
+      "city": "Pirna",
+      "city_alternatives": [
+        "Perno"
+      ],
+      "country_names": {
+        "en": "Germany",
+        "da": "Tyskland",
+        "pl": "Niemcy",
+        "cs": "Německo",
+        "fr": "Allemagne",
+        "lb": "Däitschland",
+        "nl": "Duitsland"
+      },
+      "land_names": {
+        "en": "Saxony",
+        "pl": "Saksonia",
+        "cs": "Sasko",
+        "fr": "Saxe",
+        "nl": "Saksen"
+      },
+      "kreis_names": {
+        "fr": "Suisse-Saxonne-Monts-Métallifères-de-l'Est"
+      },
+      "city_names": {
+        "cs": "Perno"
+      },
+      "einzugsgebiet": "Elbe",
+      "water_alternatives": [
+        "Elb"
+      ],
+      "mqtttopic": "edis/pegelonline/+/+/+/+/85d686f1-55b2-4d36-8dba-3207b50901a7/+"
+    }
+  ]
+}

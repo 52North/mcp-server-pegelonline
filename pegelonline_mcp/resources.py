@@ -50,23 +50,13 @@ async def list_catchment_areas() -> str:
 async def list_stations_in_state(state: str) -> str:
     """List all stations in a specific federal state."""
     logger.info("list_stations_in_state: state=%s", state)
-    # The dict API matches `land` as a substring, also of the alternative
-    # names, so "Sachsen" returns Niedersachsen and Sachsen-Anhalt as well.
-    matches = await client.search({"land": state})
-    stations = [s for s in matches if _in_state(s, state)]
+    # Only the whole name or an alternative name: as a substring, "Sachsen"
+    # would also find Niedersachsen and Sachsen-Anhalt
+    stations = await client.search({"land": state, "match": "exact"})
     logger.info(
-        "list_stations_in_state: state=%s -> %d stations (%d upstream matches)",
-        state, len(stations), len(matches),
+        "list_stations_in_state: state=%s -> %d stations", state, len(stations)
     )
     return "\n".join(_station_line(s) for s in stations)
-
-
-def _in_state(station: dict, state: str) -> bool:
-    """Whether ``state`` is the station's state, by name or alternative name."""
-    names = [station.get("land")]
-    if isinstance(station.get("land_alternatives"), list):
-        names += station["land_alternatives"]
-    return state.casefold() in {n.casefold() for n in names if isinstance(n, str)}
 
 
 def _water_line(water: dict) -> str:

@@ -109,6 +109,7 @@ async def test_list_stations_in_state(client, respx_mock, snapshot_json):
     text = await read_text(client, "states://Hamburg/stations")
 
     assert route.calls.last.request.url.params["land"] == "Hamburg"
+    assert route.calls.last.request.url.params["match"] == "exact"
     assert text == snapshot_json
 
 
@@ -125,24 +126,21 @@ async def test_list_stations_in_state_without_water(client, respx_mock):
 
 
 @pytest.mark.parametrize(
-    ("state", "expected"),
-    [
-        ("Sachsen", ["SCHÖNA", "PIRNA"]),
-        ("sachsen", ["SCHÖNA", "PIRNA"]),
-        ("Saxony", ["SCHÖNA", "PIRNA"]),
-        ("Lower%20Saxony", ["AHLDEN"]),
-    ],
+    ("state", "land"),
+    [("Sachsen", "Sachsen"), ("Saxony", "Saxony"), ("Lower%20Saxony", "Lower Saxony")],
 )
-async def test_list_stations_in_state_keeps_only_that_state(
-    client, respx_mock, state, expected
+async def test_list_stations_in_state_matches_the_whole_name(
+    client, respx_mock, state, land
 ):
-    # Recorded land=Sachsen response: the dict API matches substrings, so it
-    # also returns stations in Niedersachsen and Sachsen-Anhalt.
-    respx_mock.get(SEARCH_URL).respond(json=load_fixture("search_sachsen"))
+    # As a substring, land=Sachsen would also find Niedersachsen and
+    # Sachsen-Anhalt; with match=exact only the whole name or an alternative
+    # name counts, which the recorded response of Sachsen shows
+    route = respx_mock.get(SEARCH_URL).respond(json=load_fixture("search_sachsen_exact"))
 
     text = await read_text(client, f"states://{state}/stations")
 
-    assert [line.split(" (")[0] for line in text.splitlines()] == expected
+    assert dict(route.calls.last.request.url.params) == {"land": land, "match": "exact"}
+    assert [line.split(" (")[0] for line in text.splitlines()] == ["SCHÖNA", "PIRNA"]
 
 
 async def test_stations_map_ui(client):

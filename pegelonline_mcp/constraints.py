@@ -30,6 +30,8 @@ WaterLevelState = Literal["low", "normal", "high", "unknown", "commented", "out-
 # Rows of a measurement history: raw values, or min/mean/max/n per hour or
 # day; auto takes raw values while they fit
 Resolution = Literal["auto", "raw", "hour", "day"]
+# How the text filters of search_stations compare: parts or whole names
+Match = Literal["contains", "exact"]
 # The search_stations filters whose values list_search_values lists
 SearchField = Literal[
     "land", "agency", "einzugsgebiet", "kreis", "country", "gewaesser", "parameter"
