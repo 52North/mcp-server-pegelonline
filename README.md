@@ -248,8 +248,8 @@ whether a timeseries is named `ABFLUSS` or `ABFLUSS_ROHDATEN`.
 
 The tool reads the cached download of all stations that `states://list`,
 `agencies://list` and `catchment-areas://list` share, so it sends no request of
-its own while the cache is fresh. The largest list, `kreis` with 165 districts,
-takes about 7 600 characters.
+its own while the cache is fresh. The largest list, `kreis` with 171 districts,
+takes about 7 900 characters.
 
 ### `get_station_info`
 
