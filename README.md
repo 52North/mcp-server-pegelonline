@@ -209,7 +209,11 @@ Searches for stations with the following optional parameters:
 The API combines multiple parameters with a logical AND, `q` included:
 `q=Havel&land=Berlin` returns 2 of the 89 stations `q=Havel` finds. An optional
 `limit` (default: 50) caps the number of returned stations; the response reports
-`total_matches` and `truncated` so cut-off results are visible.
+`total_matches` and `truncated` so cut-off results are visible. With `q`, the
+tool asks the Dict API for the best matches first (`sort=relevance`): whole names,
+numbers or UUIDs, then water bodies, places and districts, then parts of names. A
+cut-off result keeps them: `q='Dresden'` lists the station DRESDEN before SCHÖNA
+and PIRNA, which only match through their agency `STANDORT DRESDEN`.
 
 Text filters match case-insensitive substrings, also of alternative (e.g.,
 English) names: `land='Sachsen'` also returns stations in Niedersachsen and

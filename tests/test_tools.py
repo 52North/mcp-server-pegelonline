@@ -144,6 +144,19 @@ async def test_search_stations(client, respx_mock, snapshot_json):
     assert result.structured_content == snapshot_json
 
 
+@pytest.mark.parametrize(
+    ("arguments", "sort"),
+    [({"q": "Dresden"}, {"sort": "relevance"}), ({"station": "Dresden"}, {})],
+)
+async def test_search_stations_ranks_the_matches_of_q(client, respx_mock, arguments, sort):
+    route = respx_mock.get(SEARCH_URL).respond(json=load_fixture("search_sachsen_exact"))
+
+    await client.call_tool("search_stations", arguments)
+
+    # Only q has a ranking; the limit then keeps its best matches
+    assert dict(route.calls.last.request.url.params) == arguments | sort
+
+
 async def test_search_stations_truncated(client, respx_mock, snapshot_json):
     respx_mock.get(SEARCH_URL).respond(json=load_fixture("search_rhein"))
 

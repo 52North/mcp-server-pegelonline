@@ -88,7 +88,9 @@ async def search_stations(
         parameter: Search by observation parameter, its whole short or long
             name (e.g., 'WT' for water temperature).
         bbox: Search by bounding box (minLon, minLat, maxLon, maxLat, e.g., '7,52,8,53').
-        q: General search across all fields, also alternative names (e.g., 'Havel').
+        q: General search across all fields, also alternative names (e.g.,
+            'Havel'). The best matches come first: whole names, then water
+            bodies, places and districts, then parts of names.
         match: How station, gewaesser, agency, land, country, einzugsgebiet,
             kreis and ort compare: 'contains' (default) also finds parts of a name,
             'exact' only whole names. q, parameter and bbox stay as they are.
@@ -111,6 +113,9 @@ async def search_stations(
     }
     # Remove None values
     params = {k: v for k, v in params.items() if v is not None}
+    if q:
+        # The best matches of q first, so that the limit keeps them
+        params["sort"] = "relevance"
     logger.info("search_stations: filters=%s limit=%d", params, limit)
 
     stations = await client.search(params)
