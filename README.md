@@ -191,7 +191,8 @@ the same 404 for a station parameter, so the tools that request one directly
 
 Searches for stations with the following optional parameters:
 - `station`: Station name (e.g., 'Köln').
-- `gewaesser`: Water body (e.g., 'Rhein').
+- `gewaesser`: Water body, by short name or whole long name (e.g., 'Rhein', 'NOK' or
+  'Nord-Ostsee-Kanal').
 - `agency`: Competent agency (e.g., 'Dresden').
 - `land`: Federal state (e.g., 'Hamburg').
 - `country`: Country (e.g., 'Deutschland').
@@ -202,17 +203,18 @@ Searches for stations with the following optional parameters:
 - `bbox`: Bounding box (minLon, minLat, maxLon, maxLat).
 - `q`: General search query.
 
-The API combines multiple parameters with a logical AND, except `q`: with `q`
-set, the Dict API ignores all other filters (`q=Havel&land=Berlin` returns the
-same 87 stations as `q=Havel`). An optional `limit`
-(default: 50) caps the number of returned stations; the response reports
+The API combines multiple parameters with a logical AND, `q` included:
+`q=Havel&land=Berlin` returns 2 of the 89 stations `q=Havel` finds. An optional
+`limit` (default: 50) caps the number of returned stations; the response reports
 `total_matches` and `truncated` so cut-off results are visible.
 
 Text filters match case-insensitive substrings, also of alternative (e.g.,
 English) names: `land='Sachsen'` also returns stations in Niedersachsen and
-Sachsen-Anhalt. Only `parameter` takes a whole short or long name:
-`parameter='Wassertemperatur'` finds 20 stations, `parameter='WT'` all 135 with
-water temperature. `list_search_values` lists the values of each filter.
+Sachsen-Anhalt. `gewaesser` takes a long name only as a whole:
+`gewaesser='Nord-Ostsee-Kanal'` finds the 8 stations of `NOK`. `parameter` takes
+only a whole short or long name: `parameter='Wassertemperatur'` finds 20
+stations, `parameter='WT'` all 135 with water temperature. `list_search_values`
+lists the values of each filter.
 
 Each station is returned in compact form: UUID, names, agency, water body,
 coordinates, MQTT topic, observation parameters and its `country`, `land`,
@@ -226,8 +228,8 @@ Lists the values of one `search_stations` filter (`field`: `land`, `agency`,
 with the number of stations that have it. It helps when a search finds nothing
 or too much. Stations without the value are skipped.
 
-For `gewaesser` and `parameter` the value is the short name the filter takes
-(e.g., `NOK`, `WT`), with the long names behind it in `longnames`; `Q`, for
+For `gewaesser` and `parameter` the value is the short name (e.g., `NOK`, `WT`),
+with the long names behind it in `longnames`; the filter takes both. `Q`, for
 example, stands for `ABFLUSS` and `ABFLUSS_ROHDATEN`. Names with a replacement
 character, such as `la Moselle Rivi�re`, are listed as they are, since the
 filter matches them that way.

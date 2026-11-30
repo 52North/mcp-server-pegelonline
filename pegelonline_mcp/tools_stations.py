@@ -59,13 +59,12 @@ async def search_stations(
 ) -> SearchResult:
     """
     Search for Pegelonline stations using various optional parameters.
-    Multiple parameters are combined with AND, except q: the API then
-    ignores all other filters, so pass q alone. Text filters match
+    Multiple parameters, q included, are combined with AND. Text filters match
     case-insensitive substrings, also of alternative (e.g., English) names:
     land='Sachsen' also returns stations in Niedersachsen and Sachsen-Anhalt,
-    so check the returned fields when an exact match matters. Only parameter
-    takes a whole short or long name. list_search_values lists the values
-    of each filter.
+    so check the returned fields when an exact match matters. parameter
+    takes only a whole short or long name, gewaesser a long name only as a
+    whole. list_search_values lists the values of each filter.
 
     Each station comes in compact form: uuid, names, agency, water body,
     coordinates, MQTT topic, observation parameters and the country, land,
@@ -73,7 +72,8 @@ async def search_stations(
 
     Args:
         station: Search by station name (e.g., 'Köln').
-        gewaesser: Search by water body (e.g., 'Rhein').
+        gewaesser: Search by water body, by short name or whole long name
+            (e.g., 'Rhein', 'NOK' or 'Nord-Ostsee-Kanal').
         agency: Search by agency (e.g., 'Dresden').
         land: Search by state/land (e.g., 'Hamburg').
         country: Search by country (e.g., 'Deutschland').
@@ -82,7 +82,7 @@ async def search_stations(
         parameter: Search by observation parameter, its whole short or long
             name (e.g., 'WT' for water temperature).
         bbox: Search by bounding box (minLon, minLat, maxLon, maxLat, e.g., '7,52,8,53').
-        q: General search across all fields; ignores the other filters.
+        q: General search across all fields, also alternative names (e.g., 'Havel').
         limit: Maximum number of stations to return (default: 50). The response
             reports the total number of matches, so a truncated result is visible.
     """
@@ -134,10 +134,12 @@ async def list_search_values(field: SearchField) -> SearchValues:
     List the values of a search_stations filter with the number of stations
     per value. Use it when a search finds nothing or too much, to see which
     values exist: the text filters match case-insensitive substrings, also of
-    alternative names, while parameter matches a whole short or long name.
+    alternative names, while parameter matches a whole short or long name and
+    gewaesser a long name only as a whole.
 
     Pass value to the filter. For gewaesser and parameter, value is the short
-    name (e.g., 'NOK', 'WT') and longnames gives the names behind it. A few
+    name (e.g., 'NOK', 'WT') and longnames gives the names behind it, which
+    the filter takes as well. A few
     names contain a replacement character (�) instead of an umlaut, e.g.
     'la Moselle Rivi�re'; search for a part without it, such as 'Mosel'.
 

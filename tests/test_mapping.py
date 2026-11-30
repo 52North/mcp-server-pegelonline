@@ -25,8 +25,8 @@ def test_normalize_timeseries_keeps_list():
     assert normalize_timeseries({"timeseries": [W, Q]}) == [W, Q]
 
 
-def test_normalize_timeseries_wraps_single_dict():
-    assert normalize_timeseries({"timeseries": W}) == [W]
+def test_normalize_timeseries_ignores_single_dict():
+    assert normalize_timeseries({"timeseries": W}) == []
 
 
 def test_normalize_timeseries_missing_or_none():
@@ -63,7 +63,6 @@ def test_search_values_of_parameters():
         ("W", "WASSERSTAND ROHDATEN"),
         ("Q", "ABFLUSS_ROHDATEN"),
     ]
-    assert search_values({"timeseries": W}, "parameter") == [("W", "WASSERSTAND ROHDATEN")]
 
 
 @pytest.mark.parametrize("field", ["kreis", "gewaesser", "parameter"])
@@ -184,14 +183,6 @@ def test_station_summary():
     assert summary["uuid"] == "a6ee8177-107b-47dd-bcfd-30960ccc6e9c"
     assert summary["water"] == "RHEIN"
     assert [p["shortname"] for p in summary["parameters"]] == ["Q", "W", "WV"]
-
-
-def test_station_summary_single_dict_timeseries():
-    summary = station_summary({"uuid": "x", "longname": "X", "timeseries": W})
-
-    assert summary["parameters"] == [
-        {"shortname": "W", "longname": "WASSERSTAND ROHDATEN", "unit": "cm"}
-    ]
 
 
 def test_station_summary_without_water_and_timeseries():

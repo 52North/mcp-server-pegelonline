@@ -31,7 +31,8 @@ Workflow:
   instead when the user asks for a map of the stations around a place, and
   show_water_level_map for a map of a whole water body or of Germany.
 - When a search_stations filter finds nothing or too much, look up its values
-  with list_search_values (e.g., the short names gewaesser and parameter take).
+  with list_search_values (e.g., the short and long names gewaesser and
+  parameter take).
 - The location tools expect WGS84 coordinates, not place names: resolve the
   place to latitude/longitude yourself before calling them.
 - Use the station uuid from those results for get_station_info and the

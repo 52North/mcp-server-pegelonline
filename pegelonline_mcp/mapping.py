@@ -12,13 +12,10 @@ from pegelonline_mcp.models import (
 def normalize_timeseries(station: dict) -> list[dict]:
     """Timeseries of a station as a list of dicts.
 
-    The dict API's OpenAPI spec declares ``timeseries`` as a single object,
-    while the live API always returns a list; both shapes are accepted.
-    Missing timeseries and non-dict entries are dropped.
+    Both APIs send ``timeseries`` as a list. Anything else counts as no
+    timeseries, and non-dict entries are dropped.
     """
     timeseries = station.get("timeseries")
-    if isinstance(timeseries, dict):
-        return [timeseries]
     if not isinstance(timeseries, list):
         return []
     return [ts for ts in timeseries if isinstance(ts, dict)]

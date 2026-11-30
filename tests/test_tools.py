@@ -234,7 +234,8 @@ async def test_list_search_values_of_water_bodies(client, respx_mock):
 
     result = await client.call_tool("list_search_values", {"field": "gewaesser"})
 
-    # gewaesser takes the short name; the long name tells which water body it is
+    # gewaesser takes the short name or the whole long name, which tells which
+    # water body it is
     assert result.structured_content["values"] == [
         {"value": "ELBE", "longnames": ["ELBE"], "stations": 3},
         {"value": "NOK", "longnames": ["NORD-OSTSEE-KANAL"], "stations": 1},
