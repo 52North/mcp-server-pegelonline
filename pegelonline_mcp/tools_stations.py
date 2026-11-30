@@ -139,9 +139,7 @@ async def list_search_values(field: SearchField) -> SearchValues:
 
     Pass value to the filter. For gewaesser and parameter, value is the short
     name (e.g., 'NOK', 'WT') and longnames gives the names behind it, which
-    the filter takes as well. A few
-    names contain a replacement character (�) instead of an umlaut, e.g.
-    'la Moselle Rivi�re'; search for a part without it, such as 'Mosel'.
+    the filter takes as well.
 
     Args:
         field: The search_stations filter whose values to list.

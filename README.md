@@ -232,9 +232,7 @@ For `gewaesser` and `parameter` the value is the short name (e.g., `NOK`, `WT`),
 with the long names behind it in `longnames`; the filter takes both. For
 `parameter` the long names come as the filter compares them, with spaces instead
 of underscores and without the suffix `ROHDATEN`: `Q` stands for `ABFLUSS`,
-whether a timeseries is named `ABFLUSS` or `ABFLUSS_ROHDATEN`. Names with a
-replacement character, such as `la Moselle Rivi�re`, are listed as they are,
-since the filter matches them that way.
+whether a timeseries is named `ABFLUSS` or `ABFLUSS_ROHDATEN`.
 
 The tool reads the cached download of all stations that `states://list`,
 `agencies://list` and `catchment-areas://list` share, so it sends no request of
@@ -535,7 +533,7 @@ Since these stations come without their parameters, a popup always asks
 - `states://list`: Returns a list of all federal states (Bundesländer) that have gauge stations. It shares one cached download of all stations with `agencies://list`, `catchment-areas://list` and the `list_search_values` tool.
 - `states://{state}/stations`: Returns a list of all stations within a specific federal state (e.g., `states://Nordrhein-Westfalen/stations`).
 - `agencies://list`: Returns a list of all agencies (WSV locations and other operators) that run gauge stations, the values of the `agency` search filter.
-- `catchment-areas://list`: Returns a list of all catchment areas (Einzugsgebiete) that have gauge stations, the values of the `einzugsgebiet` search filter. Two names come from the Dict API with a replacement character instead of an umlaut (`Fr�nkische Rezat`, `la Moselle Rivi�re`) and are listed as they are, since the filter matches them that way; search for a part such as `Rezat` or `Mosel`.
+- `catchment-areas://list`: Returns a list of all catchment areas (Einzugsgebiete) that have gauge stations, the values of the `einzugsgebiet` search filter.
 - `ui://pegelonline-dict/stations-map`: Leaflet map UI (`pegelonline_mcp/static/stations_map.html`) rendered inline by MCP-Apps-capable clients for the `show_stations_map` tool.
 - `ui://pegelonline-dict/measurements-chart`: uPlot chart UI (`pegelonline_mcp/static/measurements_chart.html`) rendered inline by MCP-Apps-capable clients for the `show_measurements_chart` tool.
 
