@@ -47,8 +47,9 @@ Workflow:
   compare_stations; it lists record lows and highs as well.
 - For the expected course of a water level (Vorhersage, e.g., "when will it
   rise again?"), call get_water_level_forecast. Only some stations have a
-  forecast; get_station_info lists it as parameter WV. The tools for
-  measured values do not take WV.
+  forecast; get_station_info lists it as parameter WV, and search_stations
+  with parameter='WV' finds the stations with one. The tools for measured
+  values do not take WV.
 - For a time span (e.g., the last 24 hours, a week or a past day), call
   get_measurement_history instead of estimating a count for
   get_recent_measurements: measurement intervals differ per timeseries (1, 5,

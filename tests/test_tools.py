@@ -245,16 +245,17 @@ async def test_list_search_values_of_water_bodies(client, respx_mock):
 
 async def test_list_search_values_of_parameters(client, respx_mock):
     data = all_stations()
-    # Live, one short name stands for several long names (Q: ABFLUSS and
-    # ABFLUSS_ROHDATEN); a station with two such timeseries counts once
+    # Live, the long names of one parameter come with and without ROHDATEN
+    # (ABFLUSS, ABFLUSS_ROHDATEN); as the filter compares them they are one,
+    # and a station with two such timeseries counts once
     data["stations"][1]["timeseries"].append({"shortname": "Q", "longname": "ABFLUSS"})
     respx_mock.get(SEARCH_URL).respond(json=data)
 
     result = await client.call_tool("list_search_values", {"field": "parameter"})
 
     assert result.structured_content["values"] == [
-        {"value": "Q", "longnames": ["ABFLUSS", "ABFLUSS_ROHDATEN"], "stations": 3},
-        {"value": "W", "longnames": ["WASSERSTAND ROHDATEN"], "stations": 6},
+        {"value": "Q", "longnames": ["ABFLUSS"], "stations": 3},
+        {"value": "W", "longnames": ["WASSERSTAND"], "stations": 6},
         {"value": "WV", "longnames": ["WASSERSTANDVORHERSAGE"], "stations": 2},
     ]
 

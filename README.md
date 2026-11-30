@@ -212,9 +212,9 @@ Text filters match case-insensitive substrings, also of alternative (e.g.,
 English) names: `land='Sachsen'` also returns stations in Niedersachsen and
 Sachsen-Anhalt. `gewaesser` takes a long name only as a whole:
 `gewaesser='Nord-Ostsee-Kanal'` finds the 8 stations of `NOK`. `parameter` takes
-only a whole short or long name: `parameter='Wassertemperatur'` finds 20
-stations, `parameter='WT'` all 135 with water temperature. `list_search_values`
-lists the values of each filter.
+only a whole short or long name, the long name also without the suffix
+`ROHDATEN`: `parameter='Wassertemperatur'` finds the same 141 stations as
+`parameter='WT'`. `list_search_values` lists the values of each filter.
 
 Each station is returned in compact form: UUID, names, agency, water body,
 coordinates, MQTT topic, observation parameters and its `country`, `land`,
@@ -229,10 +229,12 @@ with the number of stations that have it. It helps when a search finds nothing
 or too much. Stations without the value are skipped.
 
 For `gewaesser` and `parameter` the value is the short name (e.g., `NOK`, `WT`),
-with the long names behind it in `longnames`; the filter takes both. `Q`, for
-example, stands for `ABFLUSS` and `ABFLUSS_ROHDATEN`. Names with a replacement
-character, such as `la Moselle Rivi�re`, are listed as they are, since the
-filter matches them that way.
+with the long names behind it in `longnames`; the filter takes both. For
+`parameter` the long names come as the filter compares them, with spaces instead
+of underscores and without the suffix `ROHDATEN`: `Q` stands for `ABFLUSS`,
+whether a timeseries is named `ABFLUSS` or `ABFLUSS_ROHDATEN`. Names with a
+replacement character, such as `la Moselle Rivi�re`, are listed as they are,
+since the filter matches them that way.
 
 The tool reads the cached download of all stations that `states://list`,
 `agencies://list` and `catchment-areas://list` share, so it sends no request of
@@ -397,8 +399,9 @@ about 6 100.
 
 For a station without a forecast, the error names the three stations on its water
 body nearest by river kilometer that have one, e.g. Oestrich, Kaub and Koblenz for
-Bingen. `search_stations` cannot find them: the dict API does not know `WV`
-(`parameter=WV` finds no station).
+Bingen. `search_stations` with `parameter='WV'` finds all 43 stations with a
+forecast, those on the Rhine with `gewaesser='Rhein'` as well (7), but not
+ordered by distance.
 
 `get_station_info` lists `WV`, since `fetch_station` asks for forecast series. The
 tools for measured values (`get_recent_measurements`, `get_measurement_history`,

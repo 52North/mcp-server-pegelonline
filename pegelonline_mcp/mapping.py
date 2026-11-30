@@ -1,5 +1,7 @@
 """Mapping helpers that turn upstream station JSON into tool responses."""
 
+import re
+
 from pegelonline_mcp.errors import caller_error
 from pegelonline_mcp.models import (
     CharacteristicValue,
@@ -48,12 +50,27 @@ def water_name(station: dict) -> str | None:
     return water.get("longname")
 
 
+# The suffix that Pegelonline adds to most, but not all long names of a
+# parameter, e.g. ABFLUSS_ROHDATEN next to ABFLUSS
+_RAW_DATA_SUFFIX = re.compile(r"\s+ROHDATEN$", re.IGNORECASE)
+
+
+def _parameter_name(longname: object) -> str | None:
+    """A timeseries long name as the dict API compares it: with spaces
+    instead of underscores and without the suffix ROHDATEN."""
+    if not isinstance(longname, str):
+        return None
+    return _RAW_DATA_SUFFIX.sub("", longname.replace("_", " ").strip())
+
+
 def search_values(station: dict, field: str) -> list[tuple[str, str | None]]:
     """Values of a search_stations filter that a station has, each with a long name.
 
     For gewaesser and parameter the value is a short name, which comes with
-    the long name of the water body or timeseries; the other filters take
-    the station field itself, without a long name. Missing values are dropped.
+    the long name of the water body or timeseries; the long name of a
+    timeseries as the filter compares it, e.g. ABFLUSS for ABFLUSS_ROHDATEN.
+    The other filters take the station field itself, without a long name.
+    Missing values are dropped.
     """
     if field == "gewaesser":
         water = station.get("water")
@@ -63,7 +80,7 @@ def search_values(station: dict, field: str) -> list[tuple[str, str | None]]:
         )
     elif field == "parameter":
         pairs = [
-            (ts.get("shortname"), ts.get("longname"))
+            (ts.get("shortname"), _parameter_name(ts.get("longname")))
             for ts in normalize_timeseries(station)
         ]
     else:

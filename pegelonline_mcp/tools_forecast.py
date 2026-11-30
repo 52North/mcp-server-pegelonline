@@ -59,7 +59,7 @@ async def _no_forecast_error(station: dict) -> ToolError:
     """The error for a station without a forecast, naming the stations
     nearest to it by river kilometer on its water body that have one.
 
-    search_stations cannot find them: the dict API does not know WV.
+    search_stations with parameter WV finds them too, but not by distance.
     """
     message = (
         f"Station {station.get('longname')} has no water level forecast "
@@ -110,7 +110,8 @@ async def get_water_level_forecast(uuid: str) -> WaterLevelForecast:
     Fetch the latest water level forecast (Wasserstandsvorhersage, WV) of a
     station: the expected water level W for the next one to eight days.
     Only about 40 stations have one, mostly on the Elbe, Oder, Rhein and
-    Donau; get_station_info lists it as parameter WV. For a station without
+    Donau; get_station_info lists it as parameter WV, and search_stations
+    with parameter='WV' finds the stations with one. For a station without
     one, the error names the nearest stations on its water body that have one.
 
     values maps each time (German time, CET/CEST) to the expected W in unit,

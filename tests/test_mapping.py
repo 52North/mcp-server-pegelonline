@@ -60,9 +60,27 @@ def test_search_values_of_water_body():
 
 def test_search_values_of_parameters():
     assert search_values({"timeseries": [W, Q]}, "parameter") == [
-        ("W", "WASSERSTAND ROHDATEN"),
-        ("Q", "ABFLUSS_ROHDATEN"),
+        ("W", "WASSERSTAND"),
+        ("Q", "ABFLUSS"),
     ]
+
+
+@pytest.mark.parametrize(
+    ("longname", "expected"),
+    [
+        ("ABFLUSS", "ABFLUSS"),
+        ("ABFLUSS_ROHDATEN", "ABFLUSS"),
+        ("WASSERSTAND ROHDATEN", "WASSERSTAND"),
+        ("Trübung_Rohdaten", "Trübung"),
+        ("ELEKTRISCHE_LEITFÄHIGKEIT_ROHDATEN", "ELEKTRISCHE LEITFÄHIGKEIT"),
+        ("WASSERSTANDVORHERSAGE", "WASSERSTANDVORHERSAGE"),
+    ],
+)
+def test_search_values_names_parameters_like_the_filter(longname, expected):
+    # Like the dict API: spaces instead of underscores, without ROHDATEN
+    station = {"timeseries": [{"shortname": "X", "longname": longname}]}
+
+    assert search_values(station, "parameter") == [("X", expected)]
 
 
 @pytest.mark.parametrize("field", ["kreis", "gewaesser", "parameter"])
