@@ -10,7 +10,7 @@ from pydantic import Field
 
 from pegelonline_mcp.client import HISTORY_MINUTES
 
-# Station limits: more than the ~730 stations
+# Station limits: more than the ~790 stations
 Count = Annotated[int, Field(ge=1, le=1000)]
 # One station per item: the API splits ids at commas and returns every
 # station for an empty filter

@@ -84,3 +84,19 @@ def test_bbox_spans_all_longitudes_around_a_pole():
 
     assert (min_lon, max_lon, max_lat) == (-180.0, 180.0, 90.0)
     assert min_lat == pytest.approx(89.9 - math.degrees(25 / EARTH_RADIUS_KM))
+
+
+@pytest.mark.parametrize("lon", [179.9, -179.9, 180.0, -180.0])
+def test_bbox_spans_all_longitudes_across_the_antimeridian(lon):
+    # The dict API rejects longitudes beyond ±180 with HTTP 400
+    min_lon, min_lat, max_lon, max_lat = bbox_around(50.0, lon, 25)
+
+    assert (min_lon, max_lon) == (-180.0, 180.0)
+    dlat = math.degrees(25 / EARTH_RADIUS_KM)
+    assert (min_lat, max_lat) == pytest.approx((50.0 - dlat, 50.0 + dlat))
+
+
+def test_bbox_keeps_longitudes_short_of_the_antimeridian():
+    min_lon, _, max_lon, _ = bbox_around(50.0, 179.0, 25)
+
+    assert -180 < min_lon < max_lon < 180

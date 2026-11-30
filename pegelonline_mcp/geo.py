@@ -21,7 +21,8 @@ def bbox_around(
 
     Returns ``(min_lon, min_lat, max_lon, max_lat)``. The circle lies on the
     same sphere as ``haversine_km``, so every point within ``radius_km``
-    falls inside the box.
+    falls inside the box. Longitudes stay within ±180, since the dict API
+    rejects others.
     """
     delta = radius_km / EARTH_RADIUS_KM
     dlat = math.degrees(delta)
@@ -31,4 +32,8 @@ def bbox_around(
     # The circle is widest north or south of its center, which makes its
     # longitude extent slightly larger than delta / cos(lat)
     dlon = math.degrees(math.asin(math.sin(delta) / math.cos(math.radians(lat))))
+    if lon - dlon < -180 or lon + dlon > 180:
+        # The circle crosses the antimeridian, so like around a pole the box
+        # spans every longitude
+        return -180.0, lat - dlat, 180.0, lat + dlat
     return lon - dlon, lat - dlat, lon + dlon, lat + dlat
