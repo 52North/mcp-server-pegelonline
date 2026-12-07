@@ -2,7 +2,7 @@
 
 import os
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 # FastMCP attaches its own Rich log handler on import unless this is off.
 # Every entry point imports this package before FastMCP, so the runtime's

@@ -1,7 +1,8 @@
 .PHONY:	rpm clean source requirements
 
 NAME = mcp-server-pegelonline
-VERSION ?= $(shell sed -n 's/^version = "\(.*\)"/\1/p' $(PROJECT_ROOT)/pyproject.toml)
+# use MCP_SERVER_VERSION if set, else fall back to the version in pyproject.toml.
+VERSION ?= $(or $(MCP_SERVER_VERSION),$(shell sed -n 's/^version = "\(.*\)"/\1/p' $(PROJECT_ROOT)/pyproject.toml))
 BUILD_NUMBER ?= 1
 SOURCE_NAME = $(NAME)-$(VERSION)
 SOURCE = $(SOURCE_NAME).tar.gz
