@@ -19,6 +19,26 @@ the repo root so the app sources are available):
     docker run -it -v "$PWD/dist:/app/packaging/RPMS" edis/mcp-rpm-build
     ```
 3) Inside the container run `make -C packaging rpm` to trigger the RPM package build
+4) Install RPM package
+    ```bash
+    dnf install -y packaging/RPMS/x86_64/mcp-server-pegelonline-0.2.0-1.el9.x86_64.rpm
+    ```
+4) Run MCP Server manually
+    ```bash
+    runuser -u mcpsvc -- bash -c '
+        set -a; . /etc/mcp-server-pegelonline/mcp-server.env; set +a
+        exec /opt/mcp-server-pegelonline/venv/bin/uvicorn \
+            --app-dir /opt/mcp-server-pegelonline/app pegelonline_mcp.asgi:app \
+            --host 0.0.0.0 --port 8000'
+    ```
+5) Health check
+    ```bash
+    curl -s http://localhost:8000/healthz     # -> ok
+    ```
+6) Smoke test
+    ```bash
+    curl -sk http://localhost:8000/mcp   -H 'Content-Type: application/json'   -H 'Accept: application/json, text/event-stream'   -d '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
+    ```
 
 ### On a RHEL9 host directly
 
